@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Eviction Notice Generator - Professional Tool for Attorneys</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Legal Eviction Notice Generator</h1>
+            <p class="subtitle">Professional Notice Generation Tool for Attorneys and Paralegals</p>
+        </header>
+
+        <main>
+            <section class="selection-panel">
+                <h2>Step 1: Select State and Notice Type</h2>
+
+                <div class="form-group">
+                    <label for="state-select">State:</label>
+                    <select id="state-select" required>
+                        <option value="">-- Select a State --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notice-type-select">Notice Type:</label>
+                    <select id="notice-type-select" required disabled>
+                        <option value="">-- Select a State First --</option>
+                    </select>
+                </div>
+
+                <button id="load-form-btn" class="btn-primary" disabled>Load Notice Form</button>
+            </section>
+
+            <section id="legal-info-section" class="legal-info hidden">
+                <h2>Legal Information & Requirements</h2>
+                <div id="legal-citations" class="info-box">
+                    <h3>Applicable Statutes & Citations</h3>
+                    <div id="citations-content"></div>
+                </div>
+                <div id="timelines" class="info-box">
+                    <h3>Timelines & Requirements</h3>
+                    <div id="timelines-content"></div>
+                </div>
+                <div id="next-steps" class="info-box">
+                    <h3>Next Steps</h3>
+                    <div id="next-steps-content"></div>
+                </div>
+            </section>
+
+            <section id="form-section" class="form-section hidden">
+                <h2>Step 2: Fill Out Notice Information</h2>
+                <form id="notice-form">
+                    <div id="form-fields"></div>
+                    <div class="form-actions">
+                        <button type="button" id="preview-btn" class="btn-secondary">Preview Notice</button>
+                        <button type="button" id="generate-pdf-btn" class="btn-primary">Generate PDF</button>
+                        <button type="button" id="reset-btn" class="btn-secondary">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="preview-section" class="preview-section hidden">
+                <h2>Preview</h2>
+                <div id="preview-content" class="preview-box"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Legal Eviction Notice Generator. For professional legal use only.</p>
+            <p class="disclaimer">Disclaimer: This tool provides templates based on state statutes. Always consult with local counsel and verify current legal requirements.</p>
+        </footer>
+    </div>
+
+    <script src="eviction-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
